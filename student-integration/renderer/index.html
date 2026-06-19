@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://cdn.socket.io 'unsafe-inline'; connect-src 'self' http: https: ws: wss:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;"
+    />
+    <title>ProctorAI Student</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        --bg: #0f172a;
+        --card: #1e293b;
+        --border: #334155;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --brand: #3b82f6;
+        --ok: #22c55e;
+        --warn: #f59e0b;
+        --err: #ef4444;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #1e3a5f, var(--bg));
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .card {
+        width: min(480px, 100%);
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 1.5rem;
+      }
+      .subtitle {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      label {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #0b1220;
+        color: var(--text);
+        margin-bottom: 14px;
+        font-size: 0.95rem;
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: var(--brand);
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .status {
+        margin-top: 18px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        line-height: 1.45;
+        border: 1px solid var(--border);
+        background: #0b1220;
+      }
+      .status.ok {
+        border-color: rgba(34, 197, 94, 0.4);
+        color: #86efac;
+      }
+      .status.warn {
+        border-color: rgba(245, 158, 11, 0.4);
+        color: #fcd34d;
+      }
+      .status.err {
+        border-color: rgba(239, 68, 68, 0.4);
+        color: #fca5a5;
+      }
+      .hint {
+        margin-top: 14px;
+        font-size: 0.78rem;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>ProctorAI Student</h1>
+      <p class="subtitle">Connect to the proctoring server and request exam access.</p>
+
+      <form id="connect-form">
+        <label for="server-url">Server URL</label>
+        <input id="server-url" type="url" value="http://localhost:5055" required />
+
+        <label for="name">Full name</label>
+        <input id="name" type="text" placeholder="Jane Doe" required />
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="jane@university.edu" required />
+
+        <label for="student-id">Student ID</label>
+        <input id="student-id" type="text" placeholder="STU-1024" required />
+
+        <button type="submit" id="connect-btn">Connect &amp; Request Access</button>
+      </form>
+
+      <div id="status" class="status warn">Not connected</div>
+      <p class="hint">
+        Connect to the <strong>ProctorAI Admin server</strong> (not the old example server).
+        Same PC: <strong>http://localhost:5055</strong> · LAN:
+        <strong>http://192.168.1.103:5055</strong>.
+        After approval you will be asked to allow <strong>webcam</strong> and <strong>screen</strong> access.
+      </p>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
